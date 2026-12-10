@@ -3,7 +3,7 @@ FOSSA API
 
 OpenAPI Specification for public FOSSA APIs
 
-API version: 4.31.29
+API version: 4.40.4
 Contact: support@fossa.com
 */
 
@@ -30,6 +30,10 @@ type GetAuditLogs200ResponseInner struct {
 	ActingUserName NullableString `json:"actingUserName,omitempty"`
 	// The role of the user who performed the action.
 	ActingUserRole NullableString `json:"actingUserRole,omitempty"`
+	// The client IDs of the apps and services that acted for the acting user, outermost first. Empty when the user acted directly.
+	ActingClientIds []string `json:"actingClientIds,omitempty"`
+	// The entries of actingClientIds, in the same order, described for display.
+	ActingClients []GetAuditLogs200ResponseInnerActingClientsInner `json:"actingClients,omitempty"`
 	// The unique identifier for the organization.
 	OrganizationId NullableInt32 `json:"organizationId,omitempty"`
 	// The unique identifier for the user.
@@ -285,6 +289,70 @@ func (o *GetAuditLogs200ResponseInner) SetActingUserRoleNil() {
 // UnsetActingUserRole ensures that no value is present for ActingUserRole, not even an explicit nil
 func (o *GetAuditLogs200ResponseInner) UnsetActingUserRole() {
 	o.ActingUserRole.Unset()
+}
+
+// GetActingClientIds returns the ActingClientIds field value if set, zero value otherwise.
+func (o *GetAuditLogs200ResponseInner) GetActingClientIds() []string {
+	if o == nil || IsNil(o.ActingClientIds) {
+		var ret []string
+		return ret
+	}
+	return o.ActingClientIds
+}
+
+// GetActingClientIdsOk returns a tuple with the ActingClientIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetAuditLogs200ResponseInner) GetActingClientIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.ActingClientIds) {
+		return nil, false
+	}
+	return o.ActingClientIds, true
+}
+
+// HasActingClientIds returns a boolean if a field has been set.
+func (o *GetAuditLogs200ResponseInner) HasActingClientIds() bool {
+	if o != nil && !IsNil(o.ActingClientIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetActingClientIds gets a reference to the given []string and assigns it to the ActingClientIds field.
+func (o *GetAuditLogs200ResponseInner) SetActingClientIds(v []string) {
+	o.ActingClientIds = v
+}
+
+// GetActingClients returns the ActingClients field value if set, zero value otherwise.
+func (o *GetAuditLogs200ResponseInner) GetActingClients() []GetAuditLogs200ResponseInnerActingClientsInner {
+	if o == nil || IsNil(o.ActingClients) {
+		var ret []GetAuditLogs200ResponseInnerActingClientsInner
+		return ret
+	}
+	return o.ActingClients
+}
+
+// GetActingClientsOk returns a tuple with the ActingClients field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetAuditLogs200ResponseInner) GetActingClientsOk() ([]GetAuditLogs200ResponseInnerActingClientsInner, bool) {
+	if o == nil || IsNil(o.ActingClients) {
+		return nil, false
+	}
+	return o.ActingClients, true
+}
+
+// HasActingClients returns a boolean if a field has been set.
+func (o *GetAuditLogs200ResponseInner) HasActingClients() bool {
+	if o != nil && !IsNil(o.ActingClients) {
+		return true
+	}
+
+	return false
+}
+
+// SetActingClients gets a reference to the given []GetAuditLogs200ResponseInnerActingClientsInner and assigns it to the ActingClients field.
+func (o *GetAuditLogs200ResponseInner) SetActingClients(v []GetAuditLogs200ResponseInnerActingClientsInner) {
+	o.ActingClients = v
 }
 
 // GetOrganizationId returns the OrganizationId field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1079,6 +1147,12 @@ func (o GetAuditLogs200ResponseInner) ToMap() (map[string]interface{}, error) {
 	}
 	if o.ActingUserRole.IsSet() {
 		toSerialize["actingUserRole"] = o.ActingUserRole.Get()
+	}
+	if !IsNil(o.ActingClientIds) {
+		toSerialize["actingClientIds"] = o.ActingClientIds
+	}
+	if !IsNil(o.ActingClients) {
+		toSerialize["actingClients"] = o.ActingClients
 	}
 	if o.OrganizationId.IsSet() {
 		toSerialize["organizationId"] = o.OrganizationId.Get()
