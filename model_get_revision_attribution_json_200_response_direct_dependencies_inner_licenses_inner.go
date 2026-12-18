@@ -3,7 +3,7 @@ FOSSA API
 
 OpenAPI Specification for public FOSSA APIs
 
-API version: 4.31.29
+API version: 4.40.16
 Contact: support@fossa.com
 */
 
@@ -24,6 +24,8 @@ type GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner s
 	Name *string `json:"name,omitempty"`
 	// The attribution of the license
 	Attribution *string `json:"attribution,omitempty"`
+	// The copyright stored on this license, or null when there is none or the report doesn't include copyrights. Scanned license text in `attribution` may already contain it.
+	Copyright NullableString `json:"copyright,omitempty"`
 }
 
 // NewGetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner instantiates a new GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner object
@@ -107,6 +109,48 @@ func (o *GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInn
 	o.Attribution = &v
 }
 
+// GetCopyright returns the Copyright field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner) GetCopyright() string {
+	if o == nil || IsNil(o.Copyright.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Copyright.Get()
+}
+
+// GetCopyrightOk returns a tuple with the Copyright field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner) GetCopyrightOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Copyright.Get(), o.Copyright.IsSet()
+}
+
+// HasCopyright returns a boolean if a field has been set.
+func (o *GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner) HasCopyright() bool {
+	if o != nil && o.Copyright.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCopyright gets a reference to the given NullableString and assigns it to the Copyright field.
+func (o *GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner) SetCopyright(v string) {
+	o.Copyright.Set(&v)
+}
+// SetCopyrightNil sets the value for Copyright to be an explicit nil
+func (o *GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner) SetCopyrightNil() {
+	o.Copyright.Set(nil)
+}
+
+// UnsetCopyright ensures that no value is present for Copyright, not even an explicit nil
+func (o *GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner) UnsetCopyright() {
+	o.Copyright.Unset()
+}
+
 func (o GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -122,6 +166,9 @@ func (o GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInne
 	}
 	if !IsNil(o.Attribution) {
 		toSerialize["attribution"] = o.Attribution
+	}
+	if o.Copyright.IsSet() {
+		toSerialize["copyright"] = o.Copyright.Get()
 	}
 	return toSerialize, nil
 }
