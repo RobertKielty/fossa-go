@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **ActingUserEmail** | Pointer to **NullableString** | The email address of the user who performed the action. | [optional] 
 **ActingUserName** | Pointer to **NullableString** | The name of the user who performed the action. | [optional] 
 **ActingUserRole** | Pointer to **NullableString** | The role of the user who performed the action. | [optional] 
+**ActingClientIds** | Pointer to **[]string** | The client IDs of the apps and services that acted for the acting user, outermost first. Empty when the user acted directly. | [optional] 
+**ActingClients** | Pointer to [**[]GetAuditLogs200ResponseInnerActingClientsInner**](GetAuditLogs200ResponseInnerActingClientsInner.md) | The entries of actingClientIds, in the same order, described for display. | [optional] 
 **OrganizationId** | Pointer to **NullableInt32** | The unique identifier for the organization. | [optional] 
 **UserId** | Pointer to **NullableInt32** | The unique identifier for the user. | [optional] 
 **TeamId** | Pointer to **NullableInt32** | The unique identifier for the team. | [optional] 
@@ -213,6 +215,56 @@ HasActingUserRole returns a boolean if a field has been set.
 `func (o *GetAuditLogs200ResponseInner) UnsetActingUserRole()`
 
 UnsetActingUserRole ensures that no value is present for ActingUserRole, not even an explicit nil
+### GetActingClientIds
+
+`func (o *GetAuditLogs200ResponseInner) GetActingClientIds() []string`
+
+GetActingClientIds returns the ActingClientIds field if non-nil, zero value otherwise.
+
+### GetActingClientIdsOk
+
+`func (o *GetAuditLogs200ResponseInner) GetActingClientIdsOk() (*[]string, bool)`
+
+GetActingClientIdsOk returns a tuple with the ActingClientIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetActingClientIds
+
+`func (o *GetAuditLogs200ResponseInner) SetActingClientIds(v []string)`
+
+SetActingClientIds sets ActingClientIds field to given value.
+
+### HasActingClientIds
+
+`func (o *GetAuditLogs200ResponseInner) HasActingClientIds() bool`
+
+HasActingClientIds returns a boolean if a field has been set.
+
+### GetActingClients
+
+`func (o *GetAuditLogs200ResponseInner) GetActingClients() []GetAuditLogs200ResponseInnerActingClientsInner`
+
+GetActingClients returns the ActingClients field if non-nil, zero value otherwise.
+
+### GetActingClientsOk
+
+`func (o *GetAuditLogs200ResponseInner) GetActingClientsOk() (*[]GetAuditLogs200ResponseInnerActingClientsInner, bool)`
+
+GetActingClientsOk returns a tuple with the ActingClients field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetActingClients
+
+`func (o *GetAuditLogs200ResponseInner) SetActingClients(v []GetAuditLogs200ResponseInnerActingClientsInner)`
+
+SetActingClients sets ActingClients field to given value.
+
+### HasActingClients
+
+`func (o *GetAuditLogs200ResponseInner) HasActingClients() bool`
+
+HasActingClients returns a boolean if a field has been set.
+
 ### GetOrganizationId
 
 `func (o *GetAuditLogs200ResponseInner) GetOrganizationId() int32`
