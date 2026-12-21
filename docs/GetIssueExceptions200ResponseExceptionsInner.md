@@ -15,12 +15,14 @@ Name | Type | Description | Notes
 **DependencyProjectLocator** | Pointer to **string** |  | [optional] 
 **DependencyRevisionLocator** | Pointer to **string** |  | [optional] 
 **DependencyTitle** | Pointer to **string** |  | [optional] 
-**Condition** | Pointer to **map[string]interface{}** |  | [optional] 
 **ExceptionTitle** | Pointer to **string** |  | [optional] 
 **Note** | Pointer to **string** |  | [optional] 
 **CreatedBy** | Pointer to **string** |  | [optional] 
 **Reason** | Pointer to **string** |  | [optional] 
 **PolicyTitle** | Pointer to **string** |  | [optional] 
+**PackageLabel** | Pointer to **string** |  | [optional] 
+**ExpiresAfter** | Pointer to **string** |  | [optional] 
+**IsExpired** | Pointer to **bool** |  | [optional] 
 **CreatedAt** | Pointer to **string** |  | [optional] 
 **UpdatedAt** | Pointer to **string** |  | [optional] 
 
@@ -318,31 +320,6 @@ SetDependencyTitle sets DependencyTitle field to given value.
 
 HasDependencyTitle returns a boolean if a field has been set.
 
-### GetCondition
-
-`func (o *GetIssueExceptions200ResponseExceptionsInner) GetCondition() map[string]interface{}`
-
-GetCondition returns the Condition field if non-nil, zero value otherwise.
-
-### GetConditionOk
-
-`func (o *GetIssueExceptions200ResponseExceptionsInner) GetConditionOk() (*map[string]interface{}, bool)`
-
-GetConditionOk returns a tuple with the Condition field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCondition
-
-`func (o *GetIssueExceptions200ResponseExceptionsInner) SetCondition(v map[string]interface{})`
-
-SetCondition sets Condition field to given value.
-
-### HasCondition
-
-`func (o *GetIssueExceptions200ResponseExceptionsInner) HasCondition() bool`
-
-HasCondition returns a boolean if a field has been set.
-
 ### GetExceptionTitle
 
 `func (o *GetIssueExceptions200ResponseExceptionsInner) GetExceptionTitle() string`
@@ -467,6 +444,81 @@ SetPolicyTitle sets PolicyTitle field to given value.
 `func (o *GetIssueExceptions200ResponseExceptionsInner) HasPolicyTitle() bool`
 
 HasPolicyTitle returns a boolean if a field has been set.
+
+### GetPackageLabel
+
+`func (o *GetIssueExceptions200ResponseExceptionsInner) GetPackageLabel() string`
+
+GetPackageLabel returns the PackageLabel field if non-nil, zero value otherwise.
+
+### GetPackageLabelOk
+
+`func (o *GetIssueExceptions200ResponseExceptionsInner) GetPackageLabelOk() (*string, bool)`
+
+GetPackageLabelOk returns a tuple with the PackageLabel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPackageLabel
+
+`func (o *GetIssueExceptions200ResponseExceptionsInner) SetPackageLabel(v string)`
+
+SetPackageLabel sets PackageLabel field to given value.
+
+### HasPackageLabel
+
+`func (o *GetIssueExceptions200ResponseExceptionsInner) HasPackageLabel() bool`
+
+HasPackageLabel returns a boolean if a field has been set.
+
+### GetExpiresAfter
+
+`func (o *GetIssueExceptions200ResponseExceptionsInner) GetExpiresAfter() string`
+
+GetExpiresAfter returns the ExpiresAfter field if non-nil, zero value otherwise.
+
+### GetExpiresAfterOk
+
+`func (o *GetIssueExceptions200ResponseExceptionsInner) GetExpiresAfterOk() (*string, bool)`
+
+GetExpiresAfterOk returns a tuple with the ExpiresAfter field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExpiresAfter
+
+`func (o *GetIssueExceptions200ResponseExceptionsInner) SetExpiresAfter(v string)`
+
+SetExpiresAfter sets ExpiresAfter field to given value.
+
+### HasExpiresAfter
+
+`func (o *GetIssueExceptions200ResponseExceptionsInner) HasExpiresAfter() bool`
+
+HasExpiresAfter returns a boolean if a field has been set.
+
+### GetIsExpired
+
+`func (o *GetIssueExceptions200ResponseExceptionsInner) GetIsExpired() bool`
+
+GetIsExpired returns the IsExpired field if non-nil, zero value otherwise.
+
+### GetIsExpiredOk
+
+`func (o *GetIssueExceptions200ResponseExceptionsInner) GetIsExpiredOk() (*bool, bool)`
+
+GetIsExpiredOk returns a tuple with the IsExpired field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsExpired
+
+`func (o *GetIssueExceptions200ResponseExceptionsInner) SetIsExpired(v bool)`
+
+SetIsExpired sets IsExpired field to given value.
+
+### HasIsExpired
+
+`func (o *GetIssueExceptions200ResponseExceptionsInner) HasIsExpired() bool`
+
+HasIsExpired returns a boolean if a field has been set.
 
 ### GetCreatedAt
 

@@ -3,7 +3,7 @@ FOSSA API
 
 OpenAPI Specification for public FOSSA APIs
 
-API version: 4.31.29
+API version: 4.41.0
 Contact: support@fossa.com
 */
 
@@ -27,8 +27,6 @@ type ComponentsAPIService service
 type ApiBuildRequest struct {
 	ctx context.Context
 	ApiService *ComponentsAPIService
-	packageSpec *string
-	revision *string
 	dependency *bool
 	description *string
 	fileType *string
@@ -46,18 +44,6 @@ type ApiBuildRequest struct {
 	buildRequest *BuildRequest
 }
 
-// The unresolved spec (i.e. a URL) that can be passed to a fetcher and resolved to a package id. For example:, underscore (npm), https://github.com/fossas/fossa (git), nokogiri (gem), 
-func (r ApiBuildRequest) PackageSpec(packageSpec string) ApiBuildRequest {
-	r.packageSpec = &packageSpec
-	return r
-}
-
-// The branch or revision of the component project being built.
-func (r ApiBuildRequest) Revision(revision string) ApiBuildRequest {
-	r.revision = &revision
-	return r
-}
-
 // 
 func (r ApiBuildRequest) Dependency(dependency bool) ApiBuildRequest {
 	r.dependency = &dependency
@@ -70,7 +56,7 @@ func (r ApiBuildRequest) Description(description string) ApiBuildRequest {
 	return r
 }
 
-// The kind of component file to be built., If &#39;archive&#39;, the signed URL is for uplaoding a directory of source code., If &#39;sbom&#39;, the signed URL is for uploading an SBOM file (CycloneDX or SPDX)., 
+// The file type used to request the signed upload URL.
 func (r ApiBuildRequest) FileType(fileType string) ApiBuildRequest {
 	r.fileType = &fileType
 	return r
@@ -111,7 +97,7 @@ func (r ApiBuildRequest) PolicyId(policyId float32) ApiBuildRequest {
 	return r
 }
 
-// The name of the team connected to the project.
+// Team name to look up when &#x60;selectedTeams&#x60; is omitted or empty.
 func (r ApiBuildRequest) Team(team string) ApiBuildRequest {
 	r.team = &team
 	return r
@@ -153,7 +139,9 @@ func (r ApiBuildRequest) Execute() (*http.Response, error) {
 /*
 Build Method for Build
 
-Upload a component and start asynchronously building it.  Only SBOM imports are supported for non-premium accounts.
+Start asynchronous builds for previously uploaded files. For each new file, call `GET /api/components/signed_url` and upload the file with `PUT` to the returned `signedUrl`. Use the same `fileType` for this request and include the matching `packageSpec` and `revision` in each entry of `archives`.
+Non-premium accounts can import SBOMs only. This endpoint accepts push-only tokens and full API tokens.
+
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiBuildRequest
@@ -183,15 +171,7 @@ func (a *ComponentsAPIService) BuildExecute(r ApiBuildRequest) (*http.Response, 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.packageSpec == nil {
-		return nil, reportError("packageSpec is required and must be specified")
-	}
-	if r.revision == nil {
-		return nil, reportError("revision is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "packageSpec", r.packageSpec, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "revision", r.revision, "form", "")
 	if r.dependency != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "dependency", r.dependency, "form", "")
 	}
@@ -200,6 +180,10 @@ func (a *ComponentsAPIService) BuildExecute(r ApiBuildRequest) (*http.Response, 
 	}
 	if r.fileType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "fileType", r.fileType, "form", "")
+	} else {
+		var defaultValue string = "archive"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fileType", defaultValue, "form", "")
+		r.fileType = &defaultValue
 	}
 	if r.branch != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "branch", r.branch, "form", "")
@@ -283,8 +267,41 @@ func (a *ComponentsAPIService) BuildExecute(r ApiBuildRequest) (*http.Response, 
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v AddLicenseConclusion400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v FossaForbiddenError
+			var v UpdateReleaseGroupById403Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v AddLicenseConclusion400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v AddLicenseConclusion400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -295,7 +312,7 @@ func (a *ComponentsAPIService) BuildExecute(r ApiBuildRequest) (*http.Response, 
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v FossaApiError
+			var v AddLicenseConclusion400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -330,7 +347,7 @@ func (r ApiGetSignedUrlRequest) Revision(revision string) ApiGetSignedUrlRequest
 	return r
 }
 
-// The kind of file to be uploaded to the signed URL. If &#39;archive&#39;, the signed URL is for uplaoding a directory of source code. If &#39;sbom&#39;, the signed URL is for uploading an SBOM file (CycloneDX or SPDX). 
+// The kind of file to be uploaded to the signed URL. If &#39;archive&#39;, the signed URL is for uplaoding a directory of source code. If &#39;sbom&#39;, the signed URL is for uploading an SBOM file (CycloneDX or SPDX). If &#39;binary&#39;, the signed URL is for uploading a binary for binary decomposition; this is billing-gated and may return a 403 if the organization is outside its binary decomposition billing term or has exhausted its allowance. 
 func (r ApiGetSignedUrlRequest) FileType(fileType string) ApiGetSignedUrlRequest {
 	r.fileType = &fileType
 	return r
@@ -343,7 +360,7 @@ func (r ApiGetSignedUrlRequest) Execute() (*GetSignedUrl200Response, *http.Respo
 /*
 GetSignedUrl Method for GetSignedUrl
 
-Get a signed URL for uploading component files to FOSSA, to expire in 5 minutes' time.  Only SBOM imports are supported for non-premium accounts.
+Get a signed URL for uploading component files to FOSSA, to expire in 5 minutes' time.  Only SBOM imports are supported for non-premium accounts.  This endpoint accepts push-only tokens in addition to full API tokens.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetSignedUrlRequest
@@ -449,7 +466,139 @@ func (a *ComponentsAPIService) GetSignedUrlExecute(r ApiGetSignedUrlRequest) (*G
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v FossaApiError
+			var v AddLicenseConclusion400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiResolvePurlsRequest struct {
+	ctx context.Context
+	ApiService *ComponentsAPIService
+	resolvePurlsRequest *ResolvePurlsRequest
+}
+
+func (r ApiResolvePurlsRequest) ResolvePurlsRequest(resolvePurlsRequest ResolvePurlsRequest) ApiResolvePurlsRequest {
+	r.resolvePurlsRequest = &resolvePurlsRequest
+	return r
+}
+
+func (r ApiResolvePurlsRequest) Execute() (*ResolvePurls200Response, *http.Response, error) {
+	return r.ApiService.ResolvePurlsExecute(r)
+}
+
+/*
+ResolvePurls Method for ResolvePurls
+
+Resolve a list of PURLs to the FOSSA components they identify and return the licensing data FOSSA has for each. PURLs that FOSSA has not analyzed yet are queued for an asynchronous build; poll again to retrieve their licensing once the build resolves. This endpoint accepts push-only tokens in addition to full API tokens.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiResolvePurlsRequest
+*/
+func (a *ComponentsAPIService) ResolvePurls(ctx context.Context) ApiResolvePurlsRequest {
+	return ApiResolvePurlsRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return ResolvePurls200Response
+func (a *ComponentsAPIService) ResolvePurlsExecute(r ApiResolvePurlsRequest) (*ResolvePurls200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ResolvePurls200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ComponentsAPIService.ResolvePurls")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/components/resolve-purls"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.resolvePurlsRequest == nil {
+		return localVarReturnValue, nil, reportError("resolvePurlsRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.resolvePurlsRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v UpdateReleaseGroupById403Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v AddLicenseConclusion400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
