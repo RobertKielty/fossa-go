@@ -3,7 +3,7 @@ FOSSA API
 
 OpenAPI Specification for public FOSSA APIs
 
-API version: 4.31.29
+API version: 4.41.2
 Contact: support@fossa.com
 */
 
@@ -24,7 +24,7 @@ type ListSavedFilters200ResponseInner struct {
 	Name *string `json:"name,omitempty"`
 	Category *string `json:"category,omitempty"`
 	// A JSON object representing the specific filter criteria.
-	Filter map[string]Json `json:"filter,omitempty"`
+	Filter map[string]*interface{} `json:"filter,omitempty"`
 	// Can be any of the sort options related to issue or revision.
 	Sort *string `json:"sort,omitempty"`
 	Group *string `json:"group,omitempty"`
@@ -144,9 +144,9 @@ func (o *ListSavedFilters200ResponseInner) SetCategory(v string) {
 }
 
 // GetFilter returns the Filter field value if set, zero value otherwise.
-func (o *ListSavedFilters200ResponseInner) GetFilter() map[string]Json {
+func (o *ListSavedFilters200ResponseInner) GetFilter() map[string]*interface{} {
 	if o == nil || IsNil(o.Filter) {
-		var ret map[string]Json
+		var ret map[string]*interface{}
 		return ret
 	}
 	return o.Filter
@@ -154,9 +154,9 @@ func (o *ListSavedFilters200ResponseInner) GetFilter() map[string]Json {
 
 // GetFilterOk returns a tuple with the Filter field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListSavedFilters200ResponseInner) GetFilterOk() (map[string]Json, bool) {
+func (o *ListSavedFilters200ResponseInner) GetFilterOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Filter) {
-		return map[string]Json{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Filter, true
 }
@@ -170,8 +170,8 @@ func (o *ListSavedFilters200ResponseInner) HasFilter() bool {
 	return false
 }
 
-// SetFilter gets a reference to the given map[string]Json and assigns it to the Filter field.
-func (o *ListSavedFilters200ResponseInner) SetFilter(v map[string]Json) {
+// SetFilter gets a reference to the given map[string]*interface{} and assigns it to the Filter field.
+func (o *ListSavedFilters200ResponseInner) SetFilter(v map[string]*interface{}) {
 	o.Filter = v
 }
 

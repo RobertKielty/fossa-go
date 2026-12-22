@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Archives** | Pointer to [**BuildRequestArchives**](BuildRequestArchives.md) |  | [optional] 
-**SelectedTeams** | Pointer to [**[]BuildRequestSelectedTeamsInner**](BuildRequestSelectedTeamsInner.md) |  | [optional] 
-**ForceRebuild** | Pointer to **bool** | Force a rebuild no matter what | [optional] 
+**Archives** | Pointer to [**[]BuildRequestArchivesInner**](BuildRequestArchivesInner.md) | If omitted or empty, FOSSA returns 201 without queuing a build once the team lookup (if requested) and upload permission checks pass.  | [optional] 
+**SelectedTeams** | Pointer to [**[]BuildRequestSelectedTeamsInner**](BuildRequestSelectedTeamsInner.md) | Select teams by ID or use the &#x60;team&#x60; query parameter to select one by name. FOSSA assigns the selected teams only to top-level projects. If Require Team on Upload is enabled, you must select a team for every nonempty upload, including when &#x60;dependency&#x3D;true&#x60;.  | [optional] 
+**ForceRebuild** | Pointer to **bool** | Force a rebuild. For a binary upload, its uploaded binary must still be stored. | [optional] 
 
 ## Methods
 
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetArchives
 
-`func (o *BuildRequest) GetArchives() BuildRequestArchives`
+`func (o *BuildRequest) GetArchives() []BuildRequestArchivesInner`
 
 GetArchives returns the Archives field if non-nil, zero value otherwise.
 
 ### GetArchivesOk
 
-`func (o *BuildRequest) GetArchivesOk() (*BuildRequestArchives, bool)`
+`func (o *BuildRequest) GetArchivesOk() (*[]BuildRequestArchivesInner, bool)`
 
 GetArchivesOk returns a tuple with the Archives field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetArchives
 
-`func (o *BuildRequest) SetArchives(v BuildRequestArchives)`
+`func (o *BuildRequest) SetArchives(v []BuildRequestArchivesInner)`
 
 SetArchives sets Archives field to given value.
 

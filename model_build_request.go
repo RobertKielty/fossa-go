@@ -3,7 +3,7 @@ FOSSA API
 
 OpenAPI Specification for public FOSSA APIs
 
-API version: 4.31.29
+API version: 4.41.2
 Contact: support@fossa.com
 */
 
@@ -20,9 +20,11 @@ var _ MappedNullable = &BuildRequest{}
 
 // BuildRequest struct for BuildRequest
 type BuildRequest struct {
-	Archives *BuildRequestArchives `json:"archives,omitempty"`
+	// If omitted or empty, FOSSA returns 201 without queuing a build once the team lookup (if requested) and upload permission checks pass. 
+	Archives []BuildRequestArchivesInner `json:"archives,omitempty"`
+	// Select teams by ID or use the `team` query parameter to select one by name. FOSSA assigns the selected teams only to top-level projects. If Require Team on Upload is enabled, you must select a team for every nonempty upload, including when `dependency=true`. 
 	SelectedTeams []BuildRequestSelectedTeamsInner `json:"selectedTeams,omitempty"`
-	// Force a rebuild no matter what
+	// Force a rebuild. For a binary upload, its uploaded binary must still be stored.
 	ForceRebuild *bool `json:"forceRebuild,omitempty"`
 }
 
@@ -44,17 +46,17 @@ func NewBuildRequestWithDefaults() *BuildRequest {
 }
 
 // GetArchives returns the Archives field value if set, zero value otherwise.
-func (o *BuildRequest) GetArchives() BuildRequestArchives {
+func (o *BuildRequest) GetArchives() []BuildRequestArchivesInner {
 	if o == nil || IsNil(o.Archives) {
-		var ret BuildRequestArchives
+		var ret []BuildRequestArchivesInner
 		return ret
 	}
-	return *o.Archives
+	return o.Archives
 }
 
 // GetArchivesOk returns a tuple with the Archives field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BuildRequest) GetArchivesOk() (*BuildRequestArchives, bool) {
+func (o *BuildRequest) GetArchivesOk() ([]BuildRequestArchivesInner, bool) {
 	if o == nil || IsNil(o.Archives) {
 		return nil, false
 	}
@@ -70,9 +72,9 @@ func (o *BuildRequest) HasArchives() bool {
 	return false
 }
 
-// SetArchives gets a reference to the given BuildRequestArchives and assigns it to the Archives field.
-func (o *BuildRequest) SetArchives(v BuildRequestArchives) {
-	o.Archives = &v
+// SetArchives gets a reference to the given []BuildRequestArchivesInner and assigns it to the Archives field.
+func (o *BuildRequest) SetArchives(v []BuildRequestArchivesInner) {
+	o.Archives = v
 }
 
 // GetSelectedTeams returns the SelectedTeams field value if set, zero value otherwise.

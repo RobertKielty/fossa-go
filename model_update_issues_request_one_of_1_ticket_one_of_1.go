@@ -3,7 +3,7 @@ FOSSA API
 
 OpenAPI Specification for public FOSSA APIs
 
-API version: 4.31.29
+API version: 4.41.2
 Contact: support@fossa.com
 */
 
@@ -13,6 +13,9 @@ package fossa
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
+	"strings"
 )
 
 // checks if the UpdateIssuesRequestOneOf1TicketOneOf1 type satisfies the MappedNullable interface at compile time
@@ -20,17 +23,43 @@ var _ MappedNullable = &UpdateIssuesRequestOneOf1TicketOneOf1{}
 
 // UpdateIssuesRequestOneOf1TicketOneOf1 struct for UpdateIssuesRequestOneOf1TicketOneOf1
 type UpdateIssuesRequestOneOf1TicketOneOf1 struct {
-	Type *string `json:"type,omitempty"`
-	Url *string `json:"url,omitempty"`
+	Type string `json:"type"`
+	Url string `json:"url"`
 	Comment *string `json:"comment,omitempty"`
+}
+
+type _UpdateIssuesRequestOneOf1TicketOneOf1 UpdateIssuesRequestOneOf1TicketOneOf1
+
+func (o *UpdateIssuesRequestOneOf1TicketOneOf1) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		Type json.RawMessage `json:"type"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.Type; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "type")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "custom" {
+			return fmt.Errorf("invalid value %q for property %s", value, "type")
+		}
+	}
+	return nil
 }
 
 // NewUpdateIssuesRequestOneOf1TicketOneOf1 instantiates a new UpdateIssuesRequestOneOf1TicketOneOf1 object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpdateIssuesRequestOneOf1TicketOneOf1() *UpdateIssuesRequestOneOf1TicketOneOf1 {
+func NewUpdateIssuesRequestOneOf1TicketOneOf1(type_ string, url string) *UpdateIssuesRequestOneOf1TicketOneOf1 {
 	this := UpdateIssuesRequestOneOf1TicketOneOf1{}
+	this.Type = type_
+	this.Url = url
 	return &this
 }
 
@@ -42,68 +71,52 @@ func NewUpdateIssuesRequestOneOf1TicketOneOf1WithDefaults() *UpdateIssuesRequest
 	return &this
 }
 
-// GetType returns the Type field value if set, zero value otherwise.
+// GetType returns the Type field value
 func (o *UpdateIssuesRequestOneOf1TicketOneOf1) GetType() string {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Type
+
+	return o.Type
 }
 
-// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
 func (o *UpdateIssuesRequestOneOf1TicketOneOf1) GetTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Type, true
+	return &o.Type, true
 }
 
-// HasType returns a boolean if a field has been set.
-func (o *UpdateIssuesRequestOneOf1TicketOneOf1) HasType() bool {
-	if o != nil && !IsNil(o.Type) {
-		return true
-	}
-
-	return false
-}
-
-// SetType gets a reference to the given string and assigns it to the Type field.
+// SetType sets field value
 func (o *UpdateIssuesRequestOneOf1TicketOneOf1) SetType(v string) {
-	o.Type = &v
+	o.Type = v
 }
 
-// GetUrl returns the Url field value if set, zero value otherwise.
+// GetUrl returns the Url field value
 func (o *UpdateIssuesRequestOneOf1TicketOneOf1) GetUrl() string {
-	if o == nil || IsNil(o.Url) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Url
+
+	return o.Url
 }
 
-// GetUrlOk returns a tuple with the Url field value if set, nil otherwise
+// GetUrlOk returns a tuple with the Url field value
 // and a boolean to check if the value has been set.
 func (o *UpdateIssuesRequestOneOf1TicketOneOf1) GetUrlOk() (*string, bool) {
-	if o == nil || IsNil(o.Url) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Url, true
+	return &o.Url, true
 }
 
-// HasUrl returns a boolean if a field has been set.
-func (o *UpdateIssuesRequestOneOf1TicketOneOf1) HasUrl() bool {
-	if o != nil && !IsNil(o.Url) {
-		return true
-	}
-
-	return false
-}
-
-// SetUrl gets a reference to the given string and assigns it to the Url field.
+// SetUrl sets field value
 func (o *UpdateIssuesRequestOneOf1TicketOneOf1) SetUrl(v string) {
-	o.Url = &v
+	o.Url = v
 }
 
 // GetComment returns the Comment field value if set, zero value otherwise.
@@ -148,16 +161,64 @@ func (o UpdateIssuesRequestOneOf1TicketOneOf1) MarshalJSON() ([]byte, error) {
 
 func (o UpdateIssuesRequestOneOf1TicketOneOf1) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Type) {
-		toSerialize["type"] = o.Type
-	}
-	if !IsNil(o.Url) {
-		toSerialize["url"] = o.Url
-	}
+	toSerialize["type"] = o.Type
+	toSerialize["url"] = o.Url
 	if !IsNil(o.Comment) {
 		toSerialize["comment"] = o.Comment
 	}
 	return toSerialize, nil
+}
+
+func (o *UpdateIssuesRequestOneOf1TicketOneOf1) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"type",
+		"url",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
+	for _, requiredProperty := range(requiredProperties) {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varUpdateIssuesRequestOneOf1TicketOneOf1 := _UpdateIssuesRequestOneOf1TicketOneOf1{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varUpdateIssuesRequestOneOf1TicketOneOf1)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdateIssuesRequestOneOf1TicketOneOf1(varUpdateIssuesRequestOneOf1TicketOneOf1)
+
+	return err
 }
 
 type NullableUpdateIssuesRequestOneOf1TicketOneOf1 struct {
