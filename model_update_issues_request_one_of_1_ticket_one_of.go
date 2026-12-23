@@ -3,7 +3,7 @@ FOSSA API
 
 OpenAPI Specification for public FOSSA APIs
 
-API version: 4.31.29
+API version: 4.41.3
 Contact: support@fossa.com
 */
 
@@ -13,6 +13,9 @@ package fossa
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
+	"strings"
 )
 
 // checks if the UpdateIssuesRequestOneOf1TicketOneOf type satisfies the MappedNullable interface at compile time
@@ -20,9 +23,9 @@ var _ MappedNullable = &UpdateIssuesRequestOneOf1TicketOneOf{}
 
 // UpdateIssuesRequestOneOf1TicketOneOf struct for UpdateIssuesRequestOneOf1TicketOneOf
 type UpdateIssuesRequestOneOf1TicketOneOf struct {
-	Type *string `json:"type,omitempty"`
-	Title *string `json:"title,omitempty"`
-	Description *string `json:"description,omitempty"`
+	Type string `json:"type"`
+	Title string `json:"title"`
+	Description string `json:"description"`
 	UniqueTickets []UpdateIssuesRequestOneOf1TicketOneOfUniqueTicketsInner `json:"uniqueTickets,omitempty"`
 	TrackerId *string `json:"trackerId,omitempty"`
 	JiraId *string `json:"jiraId,omitempty"`
@@ -32,12 +35,39 @@ type UpdateIssuesRequestOneOf1TicketOneOf struct {
 	Components []UpdateIssuesRequestOneOf1TicketOneOfComponentsInner `json:"components,omitempty"`
 }
 
+type _UpdateIssuesRequestOneOf1TicketOneOf UpdateIssuesRequestOneOf1TicketOneOf
+
+func (o *UpdateIssuesRequestOneOf1TicketOneOf) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		Type json.RawMessage `json:"type"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.Type; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "type")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "jira" {
+			return fmt.Errorf("invalid value %q for property %s", value, "type")
+		}
+	}
+	return nil
+}
+
 // NewUpdateIssuesRequestOneOf1TicketOneOf instantiates a new UpdateIssuesRequestOneOf1TicketOneOf object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpdateIssuesRequestOneOf1TicketOneOf() *UpdateIssuesRequestOneOf1TicketOneOf {
+func NewUpdateIssuesRequestOneOf1TicketOneOf(type_ string, title string, description string) *UpdateIssuesRequestOneOf1TicketOneOf {
 	this := UpdateIssuesRequestOneOf1TicketOneOf{}
+	this.Type = type_
+	this.Title = title
+	this.Description = description
 	return &this
 }
 
@@ -49,100 +79,76 @@ func NewUpdateIssuesRequestOneOf1TicketOneOfWithDefaults() *UpdateIssuesRequestO
 	return &this
 }
 
-// GetType returns the Type field value if set, zero value otherwise.
+// GetType returns the Type field value
 func (o *UpdateIssuesRequestOneOf1TicketOneOf) GetType() string {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Type
+
+	return o.Type
 }
 
-// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
 func (o *UpdateIssuesRequestOneOf1TicketOneOf) GetTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Type, true
+	return &o.Type, true
 }
 
-// HasType returns a boolean if a field has been set.
-func (o *UpdateIssuesRequestOneOf1TicketOneOf) HasType() bool {
-	if o != nil && !IsNil(o.Type) {
-		return true
-	}
-
-	return false
-}
-
-// SetType gets a reference to the given string and assigns it to the Type field.
+// SetType sets field value
 func (o *UpdateIssuesRequestOneOf1TicketOneOf) SetType(v string) {
-	o.Type = &v
+	o.Type = v
 }
 
-// GetTitle returns the Title field value if set, zero value otherwise.
+// GetTitle returns the Title field value
 func (o *UpdateIssuesRequestOneOf1TicketOneOf) GetTitle() string {
-	if o == nil || IsNil(o.Title) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Title
+
+	return o.Title
 }
 
-// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// GetTitleOk returns a tuple with the Title field value
 // and a boolean to check if the value has been set.
 func (o *UpdateIssuesRequestOneOf1TicketOneOf) GetTitleOk() (*string, bool) {
-	if o == nil || IsNil(o.Title) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Title, true
+	return &o.Title, true
 }
 
-// HasTitle returns a boolean if a field has been set.
-func (o *UpdateIssuesRequestOneOf1TicketOneOf) HasTitle() bool {
-	if o != nil && !IsNil(o.Title) {
-		return true
-	}
-
-	return false
-}
-
-// SetTitle gets a reference to the given string and assigns it to the Title field.
+// SetTitle sets field value
 func (o *UpdateIssuesRequestOneOf1TicketOneOf) SetTitle(v string) {
-	o.Title = &v
+	o.Title = v
 }
 
-// GetDescription returns the Description field value if set, zero value otherwise.
+// GetDescription returns the Description field value
 func (o *UpdateIssuesRequestOneOf1TicketOneOf) GetDescription() string {
-	if o == nil || IsNil(o.Description) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Description
+
+	return o.Description
 }
 
-// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// GetDescriptionOk returns a tuple with the Description field value
 // and a boolean to check if the value has been set.
 func (o *UpdateIssuesRequestOneOf1TicketOneOf) GetDescriptionOk() (*string, bool) {
-	if o == nil || IsNil(o.Description) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Description, true
+	return &o.Description, true
 }
 
-// HasDescription returns a boolean if a field has been set.
-func (o *UpdateIssuesRequestOneOf1TicketOneOf) HasDescription() bool {
-	if o != nil && !IsNil(o.Description) {
-		return true
-	}
-
-	return false
-}
-
-// SetDescription gets a reference to the given string and assigns it to the Description field.
+// SetDescription sets field value
 func (o *UpdateIssuesRequestOneOf1TicketOneOf) SetDescription(v string) {
-	o.Description = &v
+	o.Description = v
 }
 
 // GetUniqueTickets returns the UniqueTickets field value if set, zero value otherwise.
@@ -379,15 +385,9 @@ func (o UpdateIssuesRequestOneOf1TicketOneOf) MarshalJSON() ([]byte, error) {
 
 func (o UpdateIssuesRequestOneOf1TicketOneOf) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Type) {
-		toSerialize["type"] = o.Type
-	}
-	if !IsNil(o.Title) {
-		toSerialize["title"] = o.Title
-	}
-	if !IsNil(o.Description) {
-		toSerialize["description"] = o.Description
-	}
+	toSerialize["type"] = o.Type
+	toSerialize["title"] = o.Title
+	toSerialize["description"] = o.Description
 	if !IsNil(o.UniqueTickets) {
 		toSerialize["uniqueTickets"] = o.UniqueTickets
 	}
@@ -410,6 +410,59 @@ func (o UpdateIssuesRequestOneOf1TicketOneOf) ToMap() (map[string]interface{}, e
 		toSerialize["components"] = o.Components
 	}
 	return toSerialize, nil
+}
+
+func (o *UpdateIssuesRequestOneOf1TicketOneOf) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"type",
+		"title",
+		"description",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
+	for _, requiredProperty := range(requiredProperties) {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varUpdateIssuesRequestOneOf1TicketOneOf := _UpdateIssuesRequestOneOf1TicketOneOf{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varUpdateIssuesRequestOneOf1TicketOneOf)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdateIssuesRequestOneOf1TicketOneOf(varUpdateIssuesRequestOneOf1TicketOneOf)
+
+	return err
 }
 
 type NullableUpdateIssuesRequestOneOf1TicketOneOf struct {
