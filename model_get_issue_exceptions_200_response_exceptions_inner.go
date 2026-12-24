@@ -3,7 +3,7 @@ FOSSA API
 
 OpenAPI Specification for public FOSSA APIs
 
-API version: 4.31.29
+API version: 4.41.6
 Contact: support@fossa.com
 */
 
@@ -31,12 +31,14 @@ type GetIssueExceptions200ResponseExceptionsInner struct {
 	DependencyProjectLocator *string `json:"dependencyProjectLocator,omitempty"`
 	DependencyRevisionLocator *string `json:"dependencyRevisionLocator,omitempty"`
 	DependencyTitle *string `json:"dependencyTitle,omitempty"`
-	Condition map[string]interface{} `json:"condition,omitempty"`
 	ExceptionTitle *string `json:"exceptionTitle,omitempty"`
 	Note *string `json:"note,omitempty"`
 	CreatedBy *string `json:"createdBy,omitempty"`
 	Reason *string `json:"reason,omitempty"`
 	PolicyTitle *string `json:"policyTitle,omitempty"`
+	PackageLabel *string `json:"packageLabel,omitempty"`
+	ExpiresAfter *string `json:"expiresAfter,omitempty"`
+	IsExpired *bool `json:"isExpired,omitempty"`
 	CreatedAt *string `json:"createdAt,omitempty"`
 	UpdatedAt *string `json:"updatedAt,omitempty"`
 }
@@ -410,38 +412,6 @@ func (o *GetIssueExceptions200ResponseExceptionsInner) SetDependencyTitle(v stri
 	o.DependencyTitle = &v
 }
 
-// GetCondition returns the Condition field value if set, zero value otherwise.
-func (o *GetIssueExceptions200ResponseExceptionsInner) GetCondition() map[string]interface{} {
-	if o == nil || IsNil(o.Condition) {
-		var ret map[string]interface{}
-		return ret
-	}
-	return o.Condition
-}
-
-// GetConditionOk returns a tuple with the Condition field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *GetIssueExceptions200ResponseExceptionsInner) GetConditionOk() (map[string]interface{}, bool) {
-	if o == nil || IsNil(o.Condition) {
-		return map[string]interface{}{}, false
-	}
-	return o.Condition, true
-}
-
-// HasCondition returns a boolean if a field has been set.
-func (o *GetIssueExceptions200ResponseExceptionsInner) HasCondition() bool {
-	if o != nil && !IsNil(o.Condition) {
-		return true
-	}
-
-	return false
-}
-
-// SetCondition gets a reference to the given map[string]interface{} and assigns it to the Condition field.
-func (o *GetIssueExceptions200ResponseExceptionsInner) SetCondition(v map[string]interface{}) {
-	o.Condition = v
-}
-
 // GetExceptionTitle returns the ExceptionTitle field value if set, zero value otherwise.
 func (o *GetIssueExceptions200ResponseExceptionsInner) GetExceptionTitle() string {
 	if o == nil || IsNil(o.ExceptionTitle) {
@@ -602,6 +572,102 @@ func (o *GetIssueExceptions200ResponseExceptionsInner) SetPolicyTitle(v string) 
 	o.PolicyTitle = &v
 }
 
+// GetPackageLabel returns the PackageLabel field value if set, zero value otherwise.
+func (o *GetIssueExceptions200ResponseExceptionsInner) GetPackageLabel() string {
+	if o == nil || IsNil(o.PackageLabel) {
+		var ret string
+		return ret
+	}
+	return *o.PackageLabel
+}
+
+// GetPackageLabelOk returns a tuple with the PackageLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetIssueExceptions200ResponseExceptionsInner) GetPackageLabelOk() (*string, bool) {
+	if o == nil || IsNil(o.PackageLabel) {
+		return nil, false
+	}
+	return o.PackageLabel, true
+}
+
+// HasPackageLabel returns a boolean if a field has been set.
+func (o *GetIssueExceptions200ResponseExceptionsInner) HasPackageLabel() bool {
+	if o != nil && !IsNil(o.PackageLabel) {
+		return true
+	}
+
+	return false
+}
+
+// SetPackageLabel gets a reference to the given string and assigns it to the PackageLabel field.
+func (o *GetIssueExceptions200ResponseExceptionsInner) SetPackageLabel(v string) {
+	o.PackageLabel = &v
+}
+
+// GetExpiresAfter returns the ExpiresAfter field value if set, zero value otherwise.
+func (o *GetIssueExceptions200ResponseExceptionsInner) GetExpiresAfter() string {
+	if o == nil || IsNil(o.ExpiresAfter) {
+		var ret string
+		return ret
+	}
+	return *o.ExpiresAfter
+}
+
+// GetExpiresAfterOk returns a tuple with the ExpiresAfter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetIssueExceptions200ResponseExceptionsInner) GetExpiresAfterOk() (*string, bool) {
+	if o == nil || IsNil(o.ExpiresAfter) {
+		return nil, false
+	}
+	return o.ExpiresAfter, true
+}
+
+// HasExpiresAfter returns a boolean if a field has been set.
+func (o *GetIssueExceptions200ResponseExceptionsInner) HasExpiresAfter() bool {
+	if o != nil && !IsNil(o.ExpiresAfter) {
+		return true
+	}
+
+	return false
+}
+
+// SetExpiresAfter gets a reference to the given string and assigns it to the ExpiresAfter field.
+func (o *GetIssueExceptions200ResponseExceptionsInner) SetExpiresAfter(v string) {
+	o.ExpiresAfter = &v
+}
+
+// GetIsExpired returns the IsExpired field value if set, zero value otherwise.
+func (o *GetIssueExceptions200ResponseExceptionsInner) GetIsExpired() bool {
+	if o == nil || IsNil(o.IsExpired) {
+		var ret bool
+		return ret
+	}
+	return *o.IsExpired
+}
+
+// GetIsExpiredOk returns a tuple with the IsExpired field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetIssueExceptions200ResponseExceptionsInner) GetIsExpiredOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsExpired) {
+		return nil, false
+	}
+	return o.IsExpired, true
+}
+
+// HasIsExpired returns a boolean if a field has been set.
+func (o *GetIssueExceptions200ResponseExceptionsInner) HasIsExpired() bool {
+	if o != nil && !IsNil(o.IsExpired) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsExpired gets a reference to the given bool and assigns it to the IsExpired field.
+func (o *GetIssueExceptions200ResponseExceptionsInner) SetIsExpired(v bool) {
+	o.IsExpired = &v
+}
+
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
 func (o *GetIssueExceptions200ResponseExceptionsInner) GetCreatedAt() string {
 	if o == nil || IsNil(o.CreatedAt) {
@@ -709,9 +775,6 @@ func (o GetIssueExceptions200ResponseExceptionsInner) ToMap() (map[string]interf
 	if !IsNil(o.DependencyTitle) {
 		toSerialize["dependencyTitle"] = o.DependencyTitle
 	}
-	if !IsNil(o.Condition) {
-		toSerialize["condition"] = o.Condition
-	}
 	if !IsNil(o.ExceptionTitle) {
 		toSerialize["exceptionTitle"] = o.ExceptionTitle
 	}
@@ -726,6 +789,15 @@ func (o GetIssueExceptions200ResponseExceptionsInner) ToMap() (map[string]interf
 	}
 	if !IsNil(o.PolicyTitle) {
 		toSerialize["policyTitle"] = o.PolicyTitle
+	}
+	if !IsNil(o.PackageLabel) {
+		toSerialize["packageLabel"] = o.PackageLabel
+	}
+	if !IsNil(o.ExpiresAfter) {
+		toSerialize["expiresAfter"] = o.ExpiresAfter
+	}
+	if !IsNil(o.IsExpired) {
+		toSerialize["isExpired"] = o.IsExpired
 	}
 	if !IsNil(o.CreatedAt) {
 		toSerialize["createdAt"] = o.CreatedAt
