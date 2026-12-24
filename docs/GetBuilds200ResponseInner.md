@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **CreatedAt** | Pointer to **time.Time** | The date and time the build was created | [optional] 
 **UpdatedAt** | Pointer to **time.Time** | The date and time the build was last updated | [optional] 
 **CliVersionId** | Pointer to **int32** | The ID of the CLI version for the build | [optional] 
+**Branches** | Pointer to **[]string** | For GET /api/builds, the names of branches that contain the build&#39;s revision. Omitted when no matching branches are found. | [optional] 
 **Revision** | Pointer to [**GetBuilds200ResponseInnerRevision**](GetBuilds200ResponseInnerRevision.md) |  | [optional] 
 **Task** | Pointer to [**GetBuilds200ResponseInnerTask**](GetBuilds200ResponseInnerTask.md) |  | [optional] 
 
@@ -315,6 +316,31 @@ SetCliVersionId sets CliVersionId field to given value.
 `func (o *GetBuilds200ResponseInner) HasCliVersionId() bool`
 
 HasCliVersionId returns a boolean if a field has been set.
+
+### GetBranches
+
+`func (o *GetBuilds200ResponseInner) GetBranches() []string`
+
+GetBranches returns the Branches field if non-nil, zero value otherwise.
+
+### GetBranchesOk
+
+`func (o *GetBuilds200ResponseInner) GetBranchesOk() (*[]string, bool)`
+
+GetBranchesOk returns a tuple with the Branches field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBranches
+
+`func (o *GetBuilds200ResponseInner) SetBranches(v []string)`
+
+SetBranches sets Branches field to given value.
+
+### HasBranches
+
+`func (o *GetBuilds200ResponseInner) HasBranches() bool`
+
+HasBranches returns a boolean if a field has been set.
 
 ### GetRevision
 
