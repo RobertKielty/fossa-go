@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | Pointer to **int32** |  | [optional] 
+**Id** | **int32** |  | 
 **Name** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
 ### NewBuildRequestSelectedTeamsInner
 
-`func NewBuildRequestSelectedTeamsInner() *BuildRequestSelectedTeamsInner`
+`func NewBuildRequestSelectedTeamsInner(id int32, ) *BuildRequestSelectedTeamsInner`
 
 NewBuildRequestSelectedTeamsInner instantiates a new BuildRequestSelectedTeamsInner object
 This constructor will assign default values to properties that have it defined,
@@ -45,11 +45,6 @@ and a boolean to check if the value has been set.
 
 SetId sets Id field to given value.
 
-### HasId
-
-`func (o *BuildRequestSelectedTeamsInner) HasId() bool`
-
-HasId returns a boolean if a field has been set.
 
 ### GetName
 
