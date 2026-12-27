@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** | Pointer to **string** |  | [optional] 
-**Title** | Pointer to **string** |  | [optional] 
-**Description** | Pointer to **string** |  | [optional] 
+**Type** | **string** |  | 
+**Title** | **string** |  | 
+**Description** | **string** |  | 
 **UniqueTickets** | Pointer to [**[]UpdateIssuesRequestOneOf1TicketOneOfUniqueTicketsInner**](UpdateIssuesRequestOneOf1TicketOneOfUniqueTicketsInner.md) |  | [optional] 
 **TrackerId** | Pointer to **string** |  | [optional] 
 **JiraId** | Pointer to **string** |  | [optional] 
@@ -14,14 +14,14 @@ Name | Type | Description | Notes
 **Labels** | Pointer to **[]string** |  | [optional] 
 **CustomFields** | Pointer to [**[]UpdateIssuesRequestOneOf1TicketOneOfCustomFieldsInner**](UpdateIssuesRequestOneOf1TicketOneOfCustomFieldsInner.md) |  | [optional] 
 **Components** | Pointer to [**[]UpdateIssuesRequestOneOf1TicketOneOfComponentsInner**](UpdateIssuesRequestOneOf1TicketOneOfComponentsInner.md) |  | [optional] 
-**Url** | Pointer to **string** |  | [optional] 
+**Url** | **string** |  | 
 **Comment** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
 ### NewUpdateIssuesRequestOneOf1Ticket
 
-`func NewUpdateIssuesRequestOneOf1Ticket() *UpdateIssuesRequestOneOf1Ticket`
+`func NewUpdateIssuesRequestOneOf1Ticket(type_ string, title string, description string, url string, ) *UpdateIssuesRequestOneOf1Ticket`
 
 NewUpdateIssuesRequestOneOf1Ticket instantiates a new UpdateIssuesRequestOneOf1Ticket object
 This constructor will assign default values to properties that have it defined,
@@ -55,11 +55,6 @@ and a boolean to check if the value has been set.
 
 SetType sets Type field to given value.
 
-### HasType
-
-`func (o *UpdateIssuesRequestOneOf1Ticket) HasType() bool`
-
-HasType returns a boolean if a field has been set.
 
 ### GetTitle
 
@@ -80,11 +75,6 @@ and a boolean to check if the value has been set.
 
 SetTitle sets Title field to given value.
 
-### HasTitle
-
-`func (o *UpdateIssuesRequestOneOf1Ticket) HasTitle() bool`
-
-HasTitle returns a boolean if a field has been set.
 
 ### GetDescription
 
@@ -105,11 +95,6 @@ and a boolean to check if the value has been set.
 
 SetDescription sets Description field to given value.
 
-### HasDescription
-
-`func (o *UpdateIssuesRequestOneOf1Ticket) HasDescription() bool`
-
-HasDescription returns a boolean if a field has been set.
 
 ### GetUniqueTickets
 
@@ -305,11 +290,6 @@ and a boolean to check if the value has been set.
 
 SetUrl sets Url field to given value.
 
-### HasUrl
-
-`func (o *UpdateIssuesRequestOneOf1Ticket) HasUrl() bool`
-
-HasUrl returns a boolean if a field has been set.
 
 ### GetComment
 

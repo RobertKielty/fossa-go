@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** | The name of the license | [optional] 
 **Attribution** | Pointer to **string** | The attribution of the license | [optional] 
+**Copyright** | Pointer to **NullableString** | The copyright stored on this license, or null when there is none or the report doesn&#39;t include copyrights. Scanned license text in &#x60;attribution&#x60; may already contain it. | [optional] 
 
 ## Methods
 
@@ -76,6 +77,41 @@ SetAttribution sets Attribution field to given value.
 
 HasAttribution returns a boolean if a field has been set.
 
+### GetCopyright
+
+`func (o *GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner) GetCopyright() string`
+
+GetCopyright returns the Copyright field if non-nil, zero value otherwise.
+
+### GetCopyrightOk
+
+`func (o *GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner) GetCopyrightOk() (*string, bool)`
+
+GetCopyrightOk returns a tuple with the Copyright field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCopyright
+
+`func (o *GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner) SetCopyright(v string)`
+
+SetCopyright sets Copyright field to given value.
+
+### HasCopyright
+
+`func (o *GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner) HasCopyright() bool`
+
+HasCopyright returns a boolean if a field has been set.
+
+### SetCopyrightNil
+
+`func (o *GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner) SetCopyrightNil(b bool)`
+
+ SetCopyrightNil sets the value for Copyright to be an explicit nil
+
+### UnsetCopyright
+`func (o *GetRevisionAttributionJSON200ResponseDirectDependenciesInnerLicensesInner) UnsetCopyright()`
+
+UnsetCopyright ensures that no value is present for Copyright, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
