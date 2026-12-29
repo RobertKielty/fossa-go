@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **int32** |  | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
 **Category** | Pointer to **string** |  | [optional] 
-**Filter** | Pointer to [**map[string]Json**](json.md) | A JSON object representing the specific filter criteria. | [optional] 
+**Filter** | Pointer to **map[string]interface{}** | A JSON object representing the specific filter criteria. | [optional] 
 **Sort** | Pointer to **string** | Can be any of the sort options related to issue or revision. | [optional] 
 **Group** | Pointer to **string** |  | [optional] 
 
@@ -107,20 +107,20 @@ HasCategory returns a boolean if a field has been set.
 
 ### GetFilter
 
-`func (o *ListSavedFilters200ResponseInner) GetFilter() map[string]Json`
+`func (o *ListSavedFilters200ResponseInner) GetFilter() map[string]*interface{}`
 
 GetFilter returns the Filter field if non-nil, zero value otherwise.
 
 ### GetFilterOk
 
-`func (o *ListSavedFilters200ResponseInner) GetFilterOk() (*map[string]Json, bool)`
+`func (o *ListSavedFilters200ResponseInner) GetFilterOk() (*map[string]*interface{}, bool)`
 
 GetFilterOk returns a tuple with the Filter field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFilter
 
-`func (o *ListSavedFilters200ResponseInner) SetFilter(v map[string]Json)`
+`func (o *ListSavedFilters200ResponseInner) SetFilter(v map[string]*interface{})`
 
 SetFilter sets Filter field to given value.
 
