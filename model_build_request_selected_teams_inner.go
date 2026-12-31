@@ -3,7 +3,7 @@ FOSSA API
 
 OpenAPI Specification for public FOSSA APIs
 
-API version: 4.31.29
+API version: 4.41.6
 Contact: support@fossa.com
 */
 
@@ -13,124 +13,147 @@ package fossa
 
 import (
 	"encoding/json"
+	"bytes"
 	"fmt"
-	"gopkg.in/validator.v2"
 )
 
-// BuildRequestSelectedTeamsInner - struct for BuildRequestSelectedTeamsInner
+// checks if the BuildRequestSelectedTeamsInner type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &BuildRequestSelectedTeamsInner{}
+
+// BuildRequestSelectedTeamsInner struct for BuildRequestSelectedTeamsInner
 type BuildRequestSelectedTeamsInner struct {
-	BuildRequestSelectedTeamsInnerOneOf *BuildRequestSelectedTeamsInnerOneOf
-	BuildRequestSelectedTeamsInnerOneOf1 *BuildRequestSelectedTeamsInnerOneOf1
+	Id int32 `json:"id"`
+	Name *string `json:"name,omitempty"`
 }
 
-// BuildRequestSelectedTeamsInnerOneOfAsBuildRequestSelectedTeamsInner is a convenience function that returns BuildRequestSelectedTeamsInnerOneOf wrapped in BuildRequestSelectedTeamsInner
-func BuildRequestSelectedTeamsInnerOneOfAsBuildRequestSelectedTeamsInner(v *BuildRequestSelectedTeamsInnerOneOf) BuildRequestSelectedTeamsInner {
-	return BuildRequestSelectedTeamsInner{
-		BuildRequestSelectedTeamsInnerOneOf: v,
+type _BuildRequestSelectedTeamsInner BuildRequestSelectedTeamsInner
+
+// NewBuildRequestSelectedTeamsInner instantiates a new BuildRequestSelectedTeamsInner object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewBuildRequestSelectedTeamsInner(id int32) *BuildRequestSelectedTeamsInner {
+	this := BuildRequestSelectedTeamsInner{}
+	this.Id = id
+	return &this
+}
+
+// NewBuildRequestSelectedTeamsInnerWithDefaults instantiates a new BuildRequestSelectedTeamsInner object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewBuildRequestSelectedTeamsInnerWithDefaults() *BuildRequestSelectedTeamsInner {
+	this := BuildRequestSelectedTeamsInner{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *BuildRequestSelectedTeamsInner) GetId() int32 {
+	if o == nil {
+		var ret int32
+		return ret
 	}
+
+	return o.Id
 }
 
-// BuildRequestSelectedTeamsInnerOneOf1AsBuildRequestSelectedTeamsInner is a convenience function that returns BuildRequestSelectedTeamsInnerOneOf1 wrapped in BuildRequestSelectedTeamsInner
-func BuildRequestSelectedTeamsInnerOneOf1AsBuildRequestSelectedTeamsInner(v *BuildRequestSelectedTeamsInnerOneOf1) BuildRequestSelectedTeamsInner {
-	return BuildRequestSelectedTeamsInner{
-		BuildRequestSelectedTeamsInnerOneOf1: v,
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *BuildRequestSelectedTeamsInner) GetIdOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
 	}
+	return &o.Id, true
 }
 
+// SetId sets field value
+func (o *BuildRequestSelectedTeamsInner) SetId(v int32) {
+	o.Id = v
+}
 
-// Unmarshal JSON data into one of the pointers in the struct
-func (dst *BuildRequestSelectedTeamsInner) UnmarshalJSON(data []byte) error {
-	var err error
-	match := 0
-	// try to unmarshal data into BuildRequestSelectedTeamsInnerOneOf
-	err = newStrictDecoder(data).Decode(&dst.BuildRequestSelectedTeamsInnerOneOf)
-	if err == nil {
-		jsonBuildRequestSelectedTeamsInnerOneOf, _ := json.Marshal(dst.BuildRequestSelectedTeamsInnerOneOf)
-		if string(jsonBuildRequestSelectedTeamsInnerOneOf) == "{}" { // empty struct
-			dst.BuildRequestSelectedTeamsInnerOneOf = nil
-		} else {
-			if err = validator.Validate(dst.BuildRequestSelectedTeamsInnerOneOf); err != nil {
-				dst.BuildRequestSelectedTeamsInnerOneOf = nil
-			} else {
-				match++
-			}
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *BuildRequestSelectedTeamsInner) GetName() string {
+	if o == nil || IsNil(o.Name) {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BuildRequestSelectedTeamsInner) GetNameOk() (*string, bool) {
+	if o == nil || IsNil(o.Name) {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *BuildRequestSelectedTeamsInner) HasName() bool {
+	if o != nil && !IsNil(o.Name) {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *BuildRequestSelectedTeamsInner) SetName(v string) {
+	o.Name = &v
+}
+
+func (o BuildRequestSelectedTeamsInner) MarshalJSON() ([]byte, error) {
+	toSerialize,err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
+}
+
+func (o BuildRequestSelectedTeamsInner) ToMap() (map[string]interface{}, error) {
+	toSerialize := map[string]interface{}{}
+	toSerialize["id"] = o.Id
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
+	}
+	return toSerialize, nil
+}
+
+func (o *BuildRequestSelectedTeamsInner) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"id",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
-	} else {
-		dst.BuildRequestSelectedTeamsInnerOneOf = nil
 	}
 
-	// try to unmarshal data into BuildRequestSelectedTeamsInnerOneOf1
-	err = newStrictDecoder(data).Decode(&dst.BuildRequestSelectedTeamsInnerOneOf1)
-	if err == nil {
-		jsonBuildRequestSelectedTeamsInnerOneOf1, _ := json.Marshal(dst.BuildRequestSelectedTeamsInnerOneOf1)
-		if string(jsonBuildRequestSelectedTeamsInnerOneOf1) == "{}" { // empty struct
-			dst.BuildRequestSelectedTeamsInnerOneOf1 = nil
-		} else {
-			if err = validator.Validate(dst.BuildRequestSelectedTeamsInnerOneOf1); err != nil {
-				dst.BuildRequestSelectedTeamsInnerOneOf1 = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.BuildRequestSelectedTeamsInnerOneOf1 = nil
+	varBuildRequestSelectedTeamsInner := _BuildRequestSelectedTeamsInner{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varBuildRequestSelectedTeamsInner)
+
+	if err != nil {
+		return err
 	}
 
-	if match > 1 { // more than 1 match
-		// reset to nil
-		dst.BuildRequestSelectedTeamsInnerOneOf = nil
-		dst.BuildRequestSelectedTeamsInnerOneOf1 = nil
+	*o = BuildRequestSelectedTeamsInner(varBuildRequestSelectedTeamsInner)
 
-		return fmt.Errorf("data matches more than one schema in oneOf(BuildRequestSelectedTeamsInner)")
-	} else if match == 1 {
-		return nil // exactly one match
-	} else { // no match
-		return fmt.Errorf("data failed to match schemas in oneOf(BuildRequestSelectedTeamsInner)")
-	}
-}
-
-// Marshal data from the first non-nil pointers in the struct to JSON
-func (src BuildRequestSelectedTeamsInner) MarshalJSON() ([]byte, error) {
-	if src.BuildRequestSelectedTeamsInnerOneOf != nil {
-		return json.Marshal(&src.BuildRequestSelectedTeamsInnerOneOf)
-	}
-
-	if src.BuildRequestSelectedTeamsInnerOneOf1 != nil {
-		return json.Marshal(&src.BuildRequestSelectedTeamsInnerOneOf1)
-	}
-
-	return nil, nil // no data in oneOf schemas
-}
-
-// Get the actual instance
-func (obj *BuildRequestSelectedTeamsInner) GetActualInstance() (interface{}) {
-	if obj == nil {
-		return nil
-	}
-	if obj.BuildRequestSelectedTeamsInnerOneOf != nil {
-		return obj.BuildRequestSelectedTeamsInnerOneOf
-	}
-
-	if obj.BuildRequestSelectedTeamsInnerOneOf1 != nil {
-		return obj.BuildRequestSelectedTeamsInnerOneOf1
-	}
-
-	// all schemas are nil
-	return nil
-}
-
-// Get the actual instance value
-func (obj BuildRequestSelectedTeamsInner) GetActualInstanceValue() (interface{}) {
-	if obj.BuildRequestSelectedTeamsInnerOneOf != nil {
-		return *obj.BuildRequestSelectedTeamsInnerOneOf
-	}
-
-	if obj.BuildRequestSelectedTeamsInnerOneOf1 != nil {
-		return *obj.BuildRequestSelectedTeamsInnerOneOf1
-	}
-
-	// all schemas are nil
-	return nil
+	return err
 }
 
 type NullableBuildRequestSelectedTeamsInner struct {
