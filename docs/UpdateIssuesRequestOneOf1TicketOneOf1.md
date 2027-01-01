@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** | Pointer to **string** |  | [optional] 
-**Url** | Pointer to **string** |  | [optional] 
+**Type** | **string** |  | 
+**Url** | **string** |  | 
 **Comment** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
 ### NewUpdateIssuesRequestOneOf1TicketOneOf1
 
-`func NewUpdateIssuesRequestOneOf1TicketOneOf1() *UpdateIssuesRequestOneOf1TicketOneOf1`
+`func NewUpdateIssuesRequestOneOf1TicketOneOf1(type_ string, url string, ) *UpdateIssuesRequestOneOf1TicketOneOf1`
 
 NewUpdateIssuesRequestOneOf1TicketOneOf1 instantiates a new UpdateIssuesRequestOneOf1TicketOneOf1 object
 This constructor will assign default values to properties that have it defined,
@@ -46,11 +46,6 @@ and a boolean to check if the value has been set.
 
 SetType sets Type field to given value.
 
-### HasType
-
-`func (o *UpdateIssuesRequestOneOf1TicketOneOf1) HasType() bool`
-
-HasType returns a boolean if a field has been set.
 
 ### GetUrl
 
@@ -71,11 +66,6 @@ and a boolean to check if the value has been set.
 
 SetUrl sets Url field to given value.
 
-### HasUrl
-
-`func (o *UpdateIssuesRequestOneOf1TicketOneOf1) HasUrl() bool`
-
-HasUrl returns a boolean if a field has been set.
 
 ### GetComment
 
