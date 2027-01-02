@@ -3,7 +3,7 @@ FOSSA API
 
 OpenAPI Specification for public FOSSA APIs
 
-API version: 4.31.29
+API version: 4.41.6
 Contact: support@fossa.com
 */
 
@@ -41,6 +41,8 @@ type GetBuilds200ResponseInner struct {
 	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
 	// The ID of the CLI version for the build
 	CliVersionId *int32 `json:"cliVersionId,omitempty"`
+	// For GET /api/builds, the names of branches that contain the build's revision. Omitted when no matching branches are found.
+	Branches []string `json:"branches,omitempty"`
 	Revision *GetBuilds200ResponseInnerRevision `json:"revision,omitempty"`
 	Task *GetBuilds200ResponseInnerTask `json:"task,omitempty"`
 }
@@ -412,6 +414,38 @@ func (o *GetBuilds200ResponseInner) SetCliVersionId(v int32) {
 	o.CliVersionId = &v
 }
 
+// GetBranches returns the Branches field value if set, zero value otherwise.
+func (o *GetBuilds200ResponseInner) GetBranches() []string {
+	if o == nil || IsNil(o.Branches) {
+		var ret []string
+		return ret
+	}
+	return o.Branches
+}
+
+// GetBranchesOk returns a tuple with the Branches field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBuilds200ResponseInner) GetBranchesOk() ([]string, bool) {
+	if o == nil || IsNil(o.Branches) {
+		return nil, false
+	}
+	return o.Branches, true
+}
+
+// HasBranches returns a boolean if a field has been set.
+func (o *GetBuilds200ResponseInner) HasBranches() bool {
+	if o != nil && !IsNil(o.Branches) {
+		return true
+	}
+
+	return false
+}
+
+// SetBranches gets a reference to the given []string and assigns it to the Branches field.
+func (o *GetBuilds200ResponseInner) SetBranches(v []string) {
+	o.Branches = v
+}
+
 // GetRevision returns the Revision field value if set, zero value otherwise.
 func (o *GetBuilds200ResponseInner) GetRevision() GetBuilds200ResponseInnerRevision {
 	if o == nil || IsNil(o.Revision) {
@@ -515,6 +549,9 @@ func (o GetBuilds200ResponseInner) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.CliVersionId) {
 		toSerialize["cliVersionId"] = o.CliVersionId
+	}
+	if !IsNil(o.Branches) {
+		toSerialize["branches"] = o.Branches
 	}
 	if !IsNil(o.Revision) {
 		toSerialize["revision"] = o.Revision
